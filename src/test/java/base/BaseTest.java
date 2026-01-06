@@ -6,6 +6,11 @@ public class BaseTest {
 	
 	@BeforeClass
 	public void setup() {
-		RestAssured.baseURI = ConfigReader.get("baseUrl");
+		
+		String baseUri = System.getenv("BASE_URI");
+		if(baseUri==null || baseUri.isEmpty()) {
+			throw new RuntimeException("BASE_URI environment variable is not set!");
+		}
+		RestAssured.baseURI = baseUri;
 	}
 }
